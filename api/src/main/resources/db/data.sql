@@ -10,16 +10,16 @@
 --   0005 user_profile | 0006 verification_token | 0007 category | 0008 incident
 --   0009 user_session | 0010 refresh_token
 --
--- LOGIN (all accounts)
---   admin           Admin123@       ADMIN      full access
---   agent.network   Password123@    AGENT      Network Team
---   agent.app       Password123@    AGENT      Application Support
---   jane.requester  Password123@    REQUESTER
---   pending.user    Password123@    REQUESTER  email NOT verified (login is refused)
---   former.employee Password123@    REQUESTER  soft-deleted (cannot log in)
+-- LOGIN (all accounts). Log in with the EMAIL, not the username.
+--   admin@helpdeskx.local          Admin123@       ADMIN      full access        (username: admin)
+--   agent.network@helpdeskx.local  Password123@    AGENT      Network Team       (username: agent.network)
+--   agent.app@helpdeskx.local      Password123@    AGENT      Application Support (username: agent.app)
+--   jane@helpdeskx.local           Password123@    REQUESTER                     (username: jane.requester)
+--   pending@helpdeskx.local        Password123@    REQUESTER  identity NOT verified (login is refused)
+--   former@helpdeskx.local         Password123@    REQUESTER  soft-deleted (cannot log in)
 --
 -- DEV TOKENS (raw value -> only the SHA-256 is stored in the table)
---   POST /api/auth/verify-email     {"token":"dev-verify-token"}   pending.user
+--   POST /api/auth/verify-identity     {"token":"dev-verify-token"}   pending.user
 --   POST /api/auth/reset-password   {"token":"dev-reset-token", "newPassword":"..."}   jane.requester
 --   dev-expired-token (expired) and dev-used-token (already used) must be rejected.
 --   POST /api/auth/refresh          {"refreshToken":"dev-refresh-token"}   agent.network, single use:
@@ -113,7 +113,7 @@ VALUES ('00000000-0000-0000-0003-000000000001', 'Service Desk', 'First-line supp
         'service-desk@helpdeskx.local'),
        ('00000000-0000-0000-0003-000000000002', 'Network Team', 'Connectivity, VPN, Wi-Fi and firewall issues',
         'network@helpdeskx.local'),
-       ('00000000-0000-0000-0003-000000000003', 'Application Support', 'Business applications and email',
+       ('00000000-0000-0000-0003-000000000003', 'Application Support', 'Business applications and identity',
         'app-support@helpdeskx.local')
 ON CONFLICT (id) DO NOTHING;
 
@@ -168,7 +168,7 @@ ON CONFLICT (id) DO NOTHING;
 -- ---------------------------------------------------------------------
 INSERT INTO verification_token (id, user_id, token_hash, type, expires_at, used_at)
 VALUES
-    -- valid: verify pending.user's email          (dev-verify-token)
+    -- valid: verify pending.user's identity          (dev-verify-token)
     ('00000000-0000-0000-0006-000000000001', '00000000-0000-0000-0004-000000000005',
      '05fe375596b75a852cec73a2324758af85ae5407c9e37fc09561f863e29b1306',
      'EMAIL_VERIFICATION', CURRENT_TIMESTAMP + INTERVAL '365 days', NULL),

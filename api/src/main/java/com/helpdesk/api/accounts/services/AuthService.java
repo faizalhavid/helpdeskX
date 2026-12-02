@@ -49,11 +49,10 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         Authentication authentication = authenticationManager.authenticate(
-                UsernamePasswordAuthenticationToken.unauthenticated(request.username().trim(), request.password()));
+                UsernamePasswordAuthenticationToken.unauthenticated(request.identity().trim(), request.password()));
         AppUserDetails principal = (AppUserDetails) authentication.getPrincipal();
-        // Checked only after the password matched, so it does not reveal anything to a guesser.
         if (!principal.isEmailVerified()) {
-            throw new EmailNotVerifiedException("Please verify your email address before logging in");
+            throw new EmailNotVerifiedException("Please verify your identity address before logging in");
         }
         return toAuthResponse(principal, sessionService.startSession(principal.getId()));
     }
@@ -180,6 +179,7 @@ public class AuthService {
                 principal.getUsername(),
                 principal.getEmail(),
                 principal.getRoleName(),
+                principal.getUserGroup(),
                 principal.getPrivileges()
         );
     }

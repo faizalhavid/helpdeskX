@@ -54,10 +54,10 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
-    /** Wrong username or password. The message is deliberately the same for both. */
+    /** Wrong identity or password. The message is deliberately the same for both. */
     @ExceptionHandler(BadCredentialsException.class)
     public ProblemDetail handleBadCredentials(BadCredentialsException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Invalid username or password");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Invalid identity or password");
         problem.setTitle("Unauthorized");
         problem.setProperty("timestamp", Instant.now());
         return problem;

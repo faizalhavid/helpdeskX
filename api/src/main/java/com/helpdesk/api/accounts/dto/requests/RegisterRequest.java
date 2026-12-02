@@ -12,7 +12,7 @@ public record RegisterRequest(
         @Pattern(regexp = "^[A-Za-z0-9._-]+$", message = "Username may only contain letters, digits, '.', '_' and '-'")
         String username,
         @NotBlank(message = "Email is required")
-        @Email(message = "Invalid email format")
+        @Email(message = "Invalid identity format")
         @Size(max = 100)
         String email,
         @NotBlank

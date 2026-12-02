@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CreateIncidentPayload, Incident, IncidentFilter, IncidentStatus, UpdateIncidentPayload } from "../types/incidents";
-import { incidentService } from '../services/incidentService';
+import { incidentService } from '../services/incident-service';
 
 
 export const incidentKeys = {

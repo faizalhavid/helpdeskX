@@ -7,7 +7,7 @@ import java.time.Duration;
 
 /**
  * @param defaultRole           role assigned to self-registered users
- * @param verificationTokenTtl  lifetime of email verification links
+ * @param verificationTokenTtl  lifetime of identity verification links
  * @param passwordResetTokenTtl lifetime of password reset links
  * @param frontendBaseUrl       base URL used to build the links in emails
  * @param mailFrom              sender address of outgoing emails

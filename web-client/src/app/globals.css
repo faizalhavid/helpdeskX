@@ -1,26 +1,211 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * HelpdeskX design tokens
+ * Source: Stitch project 17354552219378758752
+ *   "HelpdeskX — Design System & Component Library" (2d2b59f7fb6e47388e6c2de2f3643287)
+ *
+ * Direction: "Clarity under pressure" — editorial, technical, understated.
+ * Rules baked into the tokens:
+ *   - radius 4px for controls/badges, 6px panels, 8px modals. No pills.
+ *   - tonal planes + 1px hairlines instead of shadows (shadow only on overlays).
+ *   - no gradients, no glassmorphism.
+ *   - ticket ids / timestamps / metrics use the mono face with tabular numerals.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ---- Surfaces & text ------------------------------------------------ */
+  --color-background: #f5f6f4; /* L0 canvas */
+  --color-foreground: #202b36; /* deep slate, primary text */
+  --color-card: #ffffff; /* L1 panels */
+  --color-card-foreground: #202b36;
+  --color-popover: #ffffff; /* L2 menus / modals */
+  --color-popover-foreground: #202b36;
+  --color-muted: #eef0ee; /* table headers, subtle fills */
+  --color-muted-foreground: #68737d; /* secondary copy */
+  --color-row-hover: #f8f9f8;
+
+  /* ---- Brand ---------------------------------------------------------- */
+  --color-primary: #202b36;
+  --color-primary-hover: #2e3c4a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #202b36;
+  --color-accent: #287d75; /* muted teal: resolution / commit actions */
+  --color-accent-hover: #206760;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #e8f3f1;
+  --color-warning: #c58a3a; /* amber: SLA warnings */
+  --color-destructive: #dc2626;
+  --color-destructive-hover: #b91c1c;
+  --color-destructive-foreground: #ffffff;
+
+  /* ---- Lines & focus -------------------------------------------------- */
+  --color-border: #e2e5e3;
+  --color-input: #e2e5e3;
+  --color-ring: #287d75;
+  --color-overlay: #202b36;
+
+  /* ---- Incident lifecycle status (bg / fg / border) ------------------- */
+  --color-status-new-bg: #f1f5f9;
+  --color-status-new-fg: #64748b;
+  --color-status-new-border: #cbd5e1;
+  --color-status-assigned-bg: #eff6ff;
+  --color-status-assigned-fg: #1d4ed8;
+  --color-status-assigned-border: #bfdbfe;
+  --color-status-in-progress-bg: #f0fdfa;
+  --color-status-in-progress-fg: #0f766e;
+  --color-status-in-progress-border: #99f6e4;
+  --color-status-pending-bg: #fffbeb;
+  --color-status-pending-fg: #b45309;
+  --color-status-pending-border: #fde68a;
+  --color-status-resolved-bg: #f0fdf4;
+  --color-status-resolved-fg: #15803d;
+  --color-status-resolved-border: #bbf7d0;
+  --color-status-closed-bg: #f8fafc;
+  --color-status-closed-fg: #475569;
+  --color-status-closed-border: #e2e8f0;
+
+  /* ---- Incident priority (bg / fg / border) --------------------------- */
+  --color-priority-low-bg: #f1f5f9;
+  --color-priority-low-fg: #64748b;
+  --color-priority-low-border: #cbd5e1;
+  --color-priority-medium-bg: #eff6ff;
+  --color-priority-medium-fg: #1d4ed8;
+  --color-priority-medium-border: #bfdbfe;
+  --color-priority-high-bg: #fffbeb;
+  --color-priority-high-fg: #b45309;
+  --color-priority-high-border: #fde68a;
+  --color-priority-critical-bg: #fef2f2;
+  --color-priority-critical-fg: #dc2626;
+  --color-priority-critical-border: #fecaca;
+
+  /* ---- Sidebar -------------------------------------------------------- */
+  --color-sidebar: #ffffff;
+  --color-sidebar-foreground: #202b36;
+  --color-sidebar-border: #e2e5e3;
+  --color-sidebar-accent: #eef0ee;
+  --color-sidebar-accent-foreground: #202b36;
+
+  /* ---- Notice / banner semantics (info, success, warning, danger) ------ */
+  --color-notice-info-bg: #eff6ff;
+  --color-notice-info-fg: #1d4ed8;
+  --color-notice-info-border: #bfdbfe;
+  --color-notice-success-bg: #f0fdf4;
+  --color-notice-success-fg: #15803d;
+  --color-notice-success-border: #bbf7d0;
+  --color-notice-warning-bg: #fffbeb;
+  --color-notice-warning-fg: #b45309;
+  --color-notice-warning-border: #fde68a;
+  --color-notice-danger-bg: #fef2f2;
+  --color-notice-danger-fg: #b91c1c;
+  --color-notice-danger-border: #fecaca;
+
+  /* ---- Radius: 2 / 4 / 6 / 8 ----------------------------------------- */
+  --radius-sm: 0.125rem; /* checkbox */
+  --radius-md: 0.25rem; /* buttons, inputs, badges */
+  --radius-lg: 0.375rem; /* panels, cards */
+  --radius-xl: 0.5rem; /* modals, large multi-section cards */
+
+  /* ---- Elevation (overlays only) ------------------------------------- */
+  --shadow-overlay:
+    0 1px 3px rgba(32, 43, 54, 0.08), 0 4px 12px rgba(32, 43, 54, 0.05);
+
+  /* ---- Layout --------------------------------------------------------- */
+  --container-frame: 100rem; /* 1600px max content frame */
+  --container-sidebar: 15rem;
+  /* Mobile frame: design screens are 390px wide. Tablet = md (768px),
+     desktop 3-pane = xl (1280px) — these match Tailwind's default breakpoints. */
+  --container-phone: 24.375rem;
+  --spacing-bottom-nav: 4rem;
+
+  /* ---- Typography scale ---------------------------------------------- */
+  --text-headline-xl: 1.5rem;
+  --text-headline-xl--line-height: 2rem;
+  --text-headline-xl--letter-spacing: -0.015em;
+  --text-headline-xl--font-weight: 600;
+  --text-headline-lg: 1.25rem;
+  --text-headline-lg--line-height: 1.75rem;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 1rem;
+  --text-headline-md--line-height: 1.5rem;
+  --text-headline-md--letter-spacing: -0.005em;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 0.875rem;
+  --text-headline-sm--line-height: 1.25rem;
+  --text-headline-sm--font-weight: 600;
+  --text-body-lg: 0.9375rem;
+  --text-body-lg--line-height: 1.375rem;
+  --text-body-md: 0.8125rem;
+  --text-body-md--line-height: 1.125rem;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-body-sm--letter-spacing: 0.01em;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.02em;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.03em;
+  --text-label-sm--font-weight: 500;
+  --text-code: 0.75rem;
+  --text-code--line-height: 1rem;
 }
 
+/* Font families reference next/font CSS variables set in app/layout.tsx. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --font-heading: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground text-body-md;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Ticket keys / timestamps / metrics: mono face + tabular figures.
+ * Sets family only — pair with a size class (text-code, text-label-sm, …)
+ * so the two utilities never fight over font-size.
+ */
+@utility mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect the iOS home-indicator inset on sticky bottom bars. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Horizontally scrollable chip rows without a visible scrollbar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

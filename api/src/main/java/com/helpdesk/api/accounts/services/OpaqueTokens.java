@@ -8,7 +8,7 @@ import java.util.Base64;
 import java.util.HexFormat;
 
 /**
- * Random, unguessable tokens (email links, refresh tokens). Only {@link #hash(String)} of a token is
+ * Random, unguessable tokens (identity links, refresh tokens). Only {@link #hash(String)} of a token is
  * ever stored, so a database leak does not expose a usable token. SHA-256 is enough here because the
  * input already has 256 bits of entropy, so there is nothing for a slow hash to protect.
  */

@@ -1,15 +1,15 @@
 
-
-
-
-
-interface User extends BaseModel{
+export interface UserProfile{
+    fullname : string;
+    picture: string;
+}
+export interface User extends BaseModel{
     id: string;
     username : string;
     email : string;
-    role : string;
-    userGroup : string;
+    user_group : string;
+    profile: UserProfile;
     
-    createdAt : Date;
-    updatedAt : Date;
+    role :  string;
+    privileges : string[];
 }

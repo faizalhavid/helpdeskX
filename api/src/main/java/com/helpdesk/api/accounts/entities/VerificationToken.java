@@ -11,7 +11,7 @@ import lombok.ToString;
 import java.time.LocalDateTime;
 
 /**
- * Single-use, expiring token emailed to a user for email verification or password reset.
+ * Single-use, expiring token emailed to a user for identity verification or password reset.
  * Only the SHA-256 hash is persisted, so a database leak does not expose usable tokens.
  */
 @Data

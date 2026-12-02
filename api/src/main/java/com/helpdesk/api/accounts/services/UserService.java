@@ -47,7 +47,7 @@ public class UserService {
         }
 
         User user = new User();
-        // Accounts created by an administrator are trusted; self-registration goes through email verification.
+        // Accounts created by an administrator are trusted; self-registration goes through identity verification.
         user.setEmailVerified(true);
         apply(user, request);
         return userMapper.toResponse(userRepository.save(user));

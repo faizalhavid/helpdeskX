@@ -25,16 +25,16 @@ public class AuthEmailListener {
     public void onAuthEmail(AuthEmailEvent event) {
         try {
             switch (event.kind()) {
-                case EMAIL_VERIFICATION -> emailService.send(event.to(), "Verify your HelpdeskX email",
+                case EMAIL_VERIFICATION -> emailService.send(event.to(), "Verify your HelpdeskX identity",
                         """
                         Hi %s,
 
-                        Please confirm your email address by opening the link below:
+                        Please confirm your identity address by opening the link below:
 
                         %s
 
-                        This link expires in %s. If you did not create an account, you can ignore this email.
-                        """.formatted(event.username(), link("/verify-email", event.rawToken()),
+                        This link expires in %s. If you did not create an account, you can ignore this identity.
+                        """.formatted(event.username(), link("/verify-identity", event.rawToken()),
                                 authProperties.verificationTokenTtl()));
                 case PASSWORD_RESET -> emailService.send(event.to(), "Reset your HelpdeskX password",
                         """
@@ -44,7 +44,7 @@ public class AuthEmailListener {
 
                         %s
 
-                        This link expires in %s. If you did not request a reset, you can ignore this email; \
+                        This link expires in %s. If you did not request a reset, you can ignore this identity; \
                         your password will not change.
                         """.formatted(event.username(), link("/reset-password", event.rawToken()),
                                 authProperties.passwordResetTokenTtl()));
@@ -58,7 +58,7 @@ public class AuthEmailListener {
             }
         } catch (MailException e) {
             // Never log the token itself.
-            log.error("Failed to send {} email to {}: {}", event.kind(), event.to(), e.getMessage());
+            log.error("Failed to send {} identity to {}: {}", event.kind(), event.to(), e.getMessage());
         }
     }
 

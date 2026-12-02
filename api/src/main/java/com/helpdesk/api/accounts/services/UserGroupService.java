@@ -29,7 +29,7 @@ public class UserGroupService {
             throw new IllegalArgumentException("User group name is already in use");
         }
         if (request.email() != null && groupRepository.existsByEmailIgnoreCase(request.email())) {
-            throw new IllegalArgumentException("User group email is already in use");
+            throw new IllegalArgumentException("User group identity is already in use");
         }
         UserGroup group = new UserGroup();
         apply(group, request);
@@ -53,7 +53,7 @@ public class UserGroupService {
             throw new IllegalArgumentException("User group name is already in use");
         }
         if (request.email() != null && groupRepository.existsByEmailIgnoreCaseAndIdNot(request.email(), id)) {
-            throw new IllegalArgumentException("User group email is already in use");
+            throw new IllegalArgumentException("User group identity is already in use");
         }
         apply(group, request);
         return toResponse(groupRepository.save(group));

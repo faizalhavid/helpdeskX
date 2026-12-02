@@ -11,7 +11,7 @@ public record UserRequest(
         @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$")
         String password,
         @NotBlank(message = "Email is required")
-        @Email(message = "Invalid email format")
+        @Email(message = "Invalid identity format")
         String email,
         @NotBlank(message = "Role ID is required")
         String roleId,

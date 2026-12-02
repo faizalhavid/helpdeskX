@@ -1,8 +1,8 @@
 'use client'
 
-import { useCreateIncident, useIncidents } from "@/src/hooks/useIncidents";
-import { useIncidentUIStore } from "@/src/lib/stores/incident-store";
-import { CreateIncidentPayload, IncidentPriority, IncidentStatus } from "@/src/types/incidents";
+import { useCreateIncident, useIncidents } from "@/hooks/use-incident";
+import { useIncidentUIStore } from "@/lib/stores/incident-store";
+import { CreateIncidentPayload, IncidentPriority, IncidentStatus } from "@/types/incidents";
 
 
 
@@ -55,7 +55,7 @@ export default function IncidentPage(){
 
       {/* Render Data */}
       <ul>
-        {(incidents && [])?.map((item) => (
+        {(incidents ?? []).map((item) => (
           <li key={item.id}>
             {item?.title} — <strong>{item.status}</strong>
           </li>

@@ -23,7 +23,5 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     /** Loads role and privileges in one query so authorities can be built outside a session. */
     @EntityGraph(attributePaths = {"role", "role.privileges"})
-    Optional<User> findByUsernameIgnoreCaseAndIsDeletedFalse(String username);
-
     Optional<User> findByEmailIgnoreCaseAndIsDeletedFalse(String email);
 }

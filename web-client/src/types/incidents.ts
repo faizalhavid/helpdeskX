@@ -1,3 +1,4 @@
+import { User } from "./user";
 
 export enum IncidentStatus {
     NEW = 'NEW',

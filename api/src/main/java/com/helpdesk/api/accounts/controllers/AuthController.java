@@ -27,9 +27,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
-    /** Same response whether or not the email belongs to an account. */
+    /** Same response whether or not the identity belongs to an account. */
     private static final String GENERIC_EMAIL_SENT =
-            "If an account exists for that email, a message has been sent to it";
+            "If an account exists for that identity, a message has been sent to it";
 
     private final AuthService authService;
 
@@ -62,7 +62,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequest request) {
         authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok("Registration successful. Check your email to verify your account"));
+                .body(ApiResponse.ok("Registration successful. Check your identity to verify your account"));
     }
 
     @PostMapping("/verify-email")

@@ -1,4 +1,4 @@
-import { useIncidentUIStore } from "@/src/lib/stores/incident-store";
+import { useIncidentUIStore } from "@/lib/stores/incident-store";
 
 
 

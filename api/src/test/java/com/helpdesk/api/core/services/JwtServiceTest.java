@@ -53,7 +53,7 @@ class JwtServiceTest {
         Claims claims = jwtService.parseClaims(jwtService.generateToken(principal, sessionId));
 
         assertThat(jwtService.getSessionId(claims)).isEqualTo(sessionId);
-        assertThat(claims.getSubject()).isEqualTo("jane");
+        assertThat(claims.getSubject()).isEqualTo("jane@x.com");
         assertThat(jwtService.isTokenValid(claims, principal)).isTrue();
     }
 
@@ -109,7 +109,7 @@ class JwtServiceTest {
     @Test
     void tokenForAnotherUserIsInvalid() {
         Claims claims = jwtService.parseClaims(jwtService.generateToken(AppUserDetails.from(user), UUID.randomUUID()));
-        user.setUsername("someone-else");
+        user.setEmail("someone-else@x.com");
 
         assertThat(jwtService.isTokenValid(claims, AppUserDetails.from(user))).isFalse();
     }

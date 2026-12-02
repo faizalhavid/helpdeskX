@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 /** Used by forgot-password and resend-verification. */
 public record EmailRequest(
         @NotBlank(message = "Email is required")
-        @Email(message = "Invalid email format")
+        @Email(message = "Invalid identity format")
         String email
 ) {
 }

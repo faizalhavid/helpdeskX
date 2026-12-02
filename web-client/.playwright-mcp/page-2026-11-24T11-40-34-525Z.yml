@@ -1,0 +1,81 @@
+- generic [ref=e1]:
+  - main [aria-hidden] [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e7]:
+        - generic [aria-hidden] [ref=e8]: HX
+        - generic [ref=e9]: HelpdeskX
+        - generic [ref=e10]: v4.8.2
+      - generic [ref=e11]:
+        - paragraph [ref=e12]: Core dispatch console
+        - heading [level=2] [ref=e106]: Clarity under pressure.
+        - paragraph [ref=e15]: A calm, precise operational workspace for IT incident triage, telemetry response, and systems reliability.
+      - generic [ref=e16]:
+        - paragraph [ref=e17]:
+          - generic [ref=e18]: US-EAST-1 Active
+          - generic [aria-hidden] [ref=e20]: /
+          - generic [ref=e21]: 99.98% System Uptime
+          - generic [aria-hidden] [ref=e22]: /
+          - generic [ref=e23]: "Shift: L1/L2 High-Urgency Dispatch"
+        - paragraph [ref=e24]:
+          - generic [ref=e25]: SOC2 Type II Certified
+          - generic [aria-hidden] [ref=e26]: •
+          - generic [ref=e27]: ISO 27001 Compliant
+          - generic [aria-hidden] [ref=e28]: •
+          - generic [ref=e29]: FIDO2 WebAuthn Enforced
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - heading [level=1] [ref=e107]: Sign In to Console
+        - paragraph [ref=e34]: Access incident queues, triage streams, and administrative controls.
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]: Corporate identity (email or UPN)
+              - generic [ref=e40]: Required
+            - textbox [ref=e108]:
+              - /placeholder: you@company.com
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - generic [ref=e51]: Password
+              - button [ref=e109]: Forgot password?
+            - generic [ref=e54]:
+              - textbox [ref=e110]:
+                - /placeholder: Enter enterprise key or password
+              - button [ref=e111]
+          - generic [ref=e61]:
+            - checkbox [checked] [ref=e112] [cursor=pointer]
+            - text: Remember this workstation for 30 days
+          - button [ref=e113]: Sign in to HelpdeskX
+        - generic [ref=e66]: or authenticate with
+        - generic [ref=e69]:
+          - button [ref=e114]: Continue with Okta / Azure AD SSO
+          - button [ref=e115]: FIDO2 / Hardware security key
+        - generic [ref=e80]:
+          - generic [ref=e81]: "System status: Operational"
+          - link [ref=e116] [cursor=pointer]:
+            - /url: "#help"
+            - text: Contact IT Desk
+      - paragraph [ref=e86]: "Emergency dispatch hotline: ext. 4357 (HELP)"
+  - generic [ref=e91] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e92]
+    - generic [ref=e96]:
+      - button "Open issues overlay" [ref=e97]:
+        - generic [ref=e98]:
+          - generic [aria-hidden] [ref=e99]: "0"
+          - generic [ref=e100]: "1"
+        - generic [ref=e101]: Issue
+      - button "Collapse issues badge" [ref=e102]
+  - alert [ref=e105]
+  - dialog "Reset your password" [ref=e120]:
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - heading "Reset your password" [level=2] [ref=e123]
+        - paragraph [ref=e124]: Enter your corporate email and we'll send you a link to reset your password.
+      - button "Close" [ref=e126]
+    - generic [ref=e132]:
+      - generic [ref=e133]: Corporate email
+      - textbox "Corporate email" [active] [ref=e136]:
+        - /placeholder: you@company.com
+    - generic [ref=e137]:
+      - button "Cancel" [ref=e138]
+      - button "Send reset link" [ref=e139]

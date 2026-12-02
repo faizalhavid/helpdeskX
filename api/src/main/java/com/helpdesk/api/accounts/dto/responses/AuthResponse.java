@@ -22,6 +22,7 @@ public record AuthResponse(
             String username,
             String email,
             String role,
+            String user_group,
             Set<String> privileges
     ) {
     }
